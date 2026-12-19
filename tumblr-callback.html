@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>EpiqEle | Tumblr authorization</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:580px;margin:64px auto;padding:24px;color:#253a37}button{font:inherit;padding:10px 18px;border:1px solid #497066;border-radius:8px;background:#e9f3ee}</style></head>
+<body><h1>EpiqEle Social Publisher</h1><p id="status">Return to the local EpiqEle application after authorizing your Tumblr account.</p><button id="return" hidden>Return to local application</button><p>Do not share authorization codes or credentials. You can close this page if you did not initiate authorization.</p><p><a href="/privacy-policy.html" rel="noreferrer">Privacy policy</a></p>
+<script>
+"use strict";
+const received=new URLSearchParams(location.search);
+history.replaceState(null,"",location.pathname);
+const status=document.getElementById("status");
+const button=document.getElementById("return");
+const query=new URLSearchParams();
+if(received.has("state")&&(received.has("code")||received.has("error"))){
+ for(const name of ["state","code","error"])if(received.has(name))query.set(name,received.get(name));
+ status.textContent="Authorization returned. Continue only if you initiated this request in the EpiqEle application on this computer.";
+ button.hidden=false;
+ button.addEventListener("click",()=>location.replace("http://127.0.0.1:8765/tumblr/callback?"+query.toString()),{once:true});
+}else{status.textContent="No active authorization response. Start authorization in the EpiqEle application.";}
+</script></body></html>
